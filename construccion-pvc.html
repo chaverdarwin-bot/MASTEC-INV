@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MASTEC Construcción PVC</title>
+<style>
+:root{--o:#f47716;--i:#17212b;--l:#dce2e8;--bg:#f4f6f8}*{box-sizing:border-box}body{margin:0;padding:14px;background:var(--bg);font:15px Arial;color:var(--i)}main{max-width:1100px;margin:auto}.hero,.card{background:#fff;border:1px solid var(--l);border-radius:12px;padding:16px;margin-bottom:13px}.hero{background:var(--i);color:#fff;border-left:6px solid var(--o)}.hero p{color:#d8e0e7;margin:5px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}label{display:block;font-size:12px;font-weight:bold;margin:6px 0 4px}input,select{width:100%;padding:10px;border:1px solid #cbd3db;border-radius:8px;font-size:15px}.systems{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.systems label{border:1px solid var(--l);border-radius:9px;padding:10px}.systems input{width:auto}.metric{background:#fff6ee;border:1px solid #ffd9bf;border-radius:9px;padding:11px}.metric b{display:block;font-size:21px;margin-top:4px}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;padding:9px 6px;border-bottom:1px solid #e5e9ed}th{font-size:11px;color:#65717d}.r{text-align:right;white-space:nowrap}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}button{border:0;border-radius:8px;padding:11px 14px;font-weight:bold;cursor:pointer}.orange{background:var(--o);color:#fff}.gray{background:#e9edf1;color:var(--i)}.hint{font-size:12px;color:#65717d;line-height:1.45}.warn{background:#fff8e8;border:1px solid #f1d38b;border-radius:9px;padding:12px;font-size:12px;line-height:1.5}.hidden{display:none!important}@media(max-width:700px){.grid{grid-template-columns:1fr}.systems{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr}}@media print{.actions{display:none}body{background:#fff}}
+</style></head><body><main>
+<div class="hero"><h2>🏗️ MASTEC Construcción · Cielo falso PVC</h2><p>Calculadora de materiales · Tres sistemas de estructura · Presupuesto en lempiras</p></div>
+<div class="grid">
+<section class="card"><h3>1. Medidas del espacio</h3><div class="fields">
+<div><label>Largo (m)</label><input id="L" type="number" value="4" min=".1" step=".01"></div><div><label>Ancho (m)</label><input id="W" type="number" value="3" min=".1" step=".01"></div>
+<div><label>Desperdicio (%)</label><input id="w" type="number" value="10" min="0" max="50"></div><div><label>Sentido de tablillas</label><select id="dir"><option value="L">A lo largo</option><option value="W">A lo ancho</option></select></div></div></section>
+<section class="card"><h3>2. Tablilla y moldura</h3><div class="fields">
+<div><label>Ancho útil PVC (m)</label><input id="pw" type="number" value=".25" min=".05" step=".01"></div><div><label>Largo tablilla (m)</label><input id="pl" type="number" value="6" min=".5" step=".1"></div>
+<div><label>Largo moldura (m)</label><input id="tl" type="number" value="3" min=".5" step=".1"></div><div><label>Tornillos PVC por m²</label><input id="sr" type="number" value="12" min="1"></div></div></section>
+</div>
+<section class="card"><h3>3. Selecciona la estructura</h3><div class="systems">
+<label><input type="radio" name="sys" value="omega" checked> <b>Omega + canal U</b><br><small>Perfiles directos</small></label>
+<label><input type="radio" name="sys" value="wood"> <b>Madera</b><br><small>Listones</small></label>
+<label><input type="radio" name="sys" value="susp"> <b>Metálica suspendida</b><br><small>Principal, secundario y cuelgas</small></label></div>
+<div id="omega" class="fields"><div><label>Separación Omega (m)</label><input id="os" type="number" value=".4" step=".05"></div><div><label>Largo Omega (m)</label><input id="ol" type="number" value="3"></div><div><label>Largo canal U (m)</label><input id="ul" type="number" value="3"></div><div><label>Fijaciones estructura/m²</label><input id="of" type="number" value="4"></div></div>
+<div id="wood" class="fields hidden"><div><label>Separación listones (m)</label><input id="ws" type="number" value=".4" step=".05"></div><div><label>Largo listón (m)</label><input id="wl" type="number" value="3"></div><div><label>Sección</label><select id="wsec"><option>1 x 2 pulgadas</option><option>2 x 2 pulgadas</option><option>Según diseño</option></select></div><div><label>Fijaciones/m²</label><input id="wf" type="number" value="4"></div></div>
+<div id="susp" class="fields hidden"><div><label>Separación secundario (m)</label><input id="ss" type="number" value=".4" step=".05"></div><div><label>Largo secundario (m)</label><input id="sl" type="number" value="3"></div><div><label>Separación principal (m)</label><input id="ms" type="number" value="1.2" step=".1"></div><div><label>Largo principal (m)</label><input id="ml" type="number" value="3"></div><div><label>Separación cuelgas (m)</label><input id="hs" type="number" value="1" step=".1"></div><div><label>Conectores por cruce</label><input id="cr" type="number" value="1"></div></div>
+<p class="hint">Las separaciones son parámetros de estimación, no valores normativos universales. Verifica ficha técnica, cargas, altura, calibre y anclajes con fabricante y profesional responsable.</p></section>
+<section class="card"><h3>4. Precios unitarios (L)</h3><div class="fields">
+<div><label>Tablilla / unidad</label><input id="pp" type="number" value="0"></div><div><label>Moldura / pieza</label><input id="pt" type="number" value="0"></div>
+<div><label>Perfil Omega / pieza</label><input id="po" type="number" value="0"></div><div><label>Canal U / pieza</label><input id="pu" type="number" value="0"></div>
+<div><label>Listón madera / pieza</label><input id="pwood" type="number" value="0"></div><div><label>Canal secundario / pieza</label><input id="psec" type="number" value="0"></div>
+<div><label>Canal principal / pieza</label><input id="pmain" type="number" value="0"></div><div><label>Cuelga / unidad</label><input id="ph" type="number" value="0"></div>
+<div><label>Conector / unidad</label><input id="pc" type="number" value="0"></div><div><label>Tornillo / unidad</label><input id="ps" type="number" value="0"></div>
+<div><label>Mano de obra / m²</label><input id="labor" type="number" value="0"></div><div><label>Utilidad (%)</label><input id="margin" type="number" value="0"></div></div></section>
+<section class="card"><h3>5. Resultado y presupuesto</h3><div class="metrics"><div class="metric">Área<b id="area">12 m²</b></div><div class="metric">Perímetro<b id="per">14 m</b></div><div class="metric">Tablillas<b id="panels">9</b></div></div>
+<div style="overflow:auto;margin-top:12px"><table><thead><tr><th>Material</th><th>Detalle</th><th class="r">Cantidad</th><th class="r">Importe</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="metrics" style="margin-top:12px"><div class="metric">Materiales<b id="mt">L 0.00</b></div><div class="metric">Mano de obra<b id="lt">L 0.00</b></div><div class="metric">Utilidad<b id="ut">L 0.00</b></div></div><div class="metric" style="margin-top:8px">TOTAL ESTIMADO<b id="total">L 0.00</b></div>
+<p id="note" class="hint"></p><div class="actions"><button class="orange" onclick="saveProject()">💾 Guardar proyecto</button><button class="gray" onclick="print()">🖨️ Imprimir / PDF</button><button class="gray" onclick="resetAll()">Restablecer</button></div></section>
+<section class="card"><h3>📁 Proyectos guardados en este dispositivo</h3><div id="saved" class="hint">Sin proyectos guardados.</div></section>
+<section class="card"><h3>Seguridad y alcance</h3><div class="warn"><b>Antes de instalar:</b> reparar filtraciones; comprobar soporte y nivel; coordinar electricidad, luminarias y registros. El PVC no es estructural. Lámparas, ventiladores y equipos requieren soporte independiente. Confirmar reacción al fuego, temperatura, dilatación, perfiles, separaciones y anclajes con fabricante. Esta app estima materiales y no sustituye planos ni cálculo estructural.</div></section>
+</main>
+<script>
+const $=id=>document.getElementById(id),n=id=>Math.max(0,Number($(id).value)||0),up=x=>Math.ceil(x-1e-9),money=x=>"L "+x.toLocaleString("es-HN",{minimumFractionDigits:2,maximumFractionDigits:2});
+function sys(){return document.querySelector('input[name="sys"]:checked').value}
+function toggle(){let s=sys();$("omega").classList.toggle("hidden",s!=="omega");$("wood").classList.toggle("hidden",s!=="wood");$("susp").classList.toggle("hidden",s!=="susp");calc()}
+function calc(){
+let L=n("L"),W=n("W"),pw=n("pw"),pl=n("pl"),t=n("tl"),w=n("w")/100;
+let required=["L","W","pw","pl","tl","sr"],active=sys()==="omega"?["os","ol","ul"]:sys()==="wood"?["ws","wl"]:["ss","sl","ms","ml","hs"];
+if(required.concat(active).some(id=>n(id)<=0)){ $("rows").innerHTML='<tr><td colspan="4">Completa las medidas y separaciones con valores mayores que cero.</td></tr>'; $("note").textContent="Revisa los campos obligatorios antes de guardar el presupuesto."; return false;}
+let area=L*W,per=2*(L+W),run=$("dir").value==="L"?L:W,across=$("dir").value==="L"?W:L,lanes=up(across/pw),perLane=up(run/pl),panels=up(lanes*perLane*(1+w)),trim=up(per/t),screws=up(area*n("sr")*(1+w));
+let a=[["Tablilla PVC",panels,"unid",n("pp"),lanes+" hileras × "+perLane+" piezas + desperdicio"],["Moldura",trim,"piezas",n("pt"),per.toFixed(2)+" m / "+t+" m"],["Tornillos PVC",screws,"unid",n("ps"),n("sr")+" por m² + desperdicio"]];
+let add=(name,q,unit,p,detail)=>a.push([name,q,unit,p,detail]),s=sys();
+if(s==="omega"){let lines=up(run/n("os"))+1,lm=lines*across;add("Perfil Omega",up(lm/n("ol")*(1+w)),"piezas",n("po"),lines+" líneas; "+lm.toFixed(2)+" m lineales");add("Canal U perimetral",up(per/n("ul")),"piezas",n("pu"),per.toFixed(2)+" m de perímetro");add("Fijaciones estructura",up(area*n("of")*(1+w)),"unid",n("ps"),"Estimación según área; validar anclaje")}
+else if(s==="wood"){let lines=up(run/n("ws"))+1,lm=lines*across;add("Listón madera "+$("wsec").value,up(lm/n("wl")*(1+w)),"piezas",n("pwood"),lines+" líneas; "+lm.toFixed(2)+" m lineales");add("Fijaciones estructura",up(area*n("wf")*(1+w)),"unid",n("ps"),"Validar anclaje")}
+else{let slines=up(run/n("ss"))+1,slm=slines*across,mlines=up(across/n("ms"))+1,mlm=mlines*run,cross=slines*mlines;add("Canal secundario",up(slm/n("sl")*(1+w)),"piezas",n("psec"),slines+" líneas; "+slm.toFixed(2)+" m");add("Canal principal",up(mlm/n("ml")*(1+w)),"piezas",n("pmain"),mlines+" líneas; "+mlm.toFixed(2)+" m");add("Cuelgas",up(mlines*(up(run/n("hs"))+1)*(1+w)),"unid",n("ph"),"Puntos de suspensión + desperdicio");add("Conectores",up(cross*n("cr")*(1+w)),"unid",n("pc"),cross+" cruces + desperdicio")}
+let mat=0;$("rows").innerHTML=a.map(x=>{let cost=x[1]*x[3];mat+=cost;return "<tr><td><b>"+x[0]+"</b></td><td>"+x[4]+"</td><td class=r>"+x[1]+" "+x[2]+"</td><td class=r>"+money(cost)+"</td></tr>"}).join("");
+let labor=area*n("labor"),base=mat+labor,profit=base*n("margin")/100;
+$("area").textContent=area.toFixed(2)+" m²";$("per").textContent=per.toFixed(2)+" m";$("panels").textContent=panels;$("mt").textContent=money(mat);$("lt").textContent=money(labor);$("ut").textContent=money(profit);$("total").textContent=money(base+profit);
+$("note").textContent="Sistema: "+({omega:"Omega + canal U",wood:"Madera",susp:"Metálica suspendida"}[s])+". Tablillas "+($("dir").value==="L"?"a lo largo":"a lo ancho")+". Se calcula sin reutilizar sobrantes; verifica cortes y cantidades en obra.";
+return true;
+}
+const KEY="mastec_construccion_pvc_projects_v1";
+function projects(){try{return JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){return []}}
+function saveProject(){if(!calc())return;let p=projects();p.unshift({id:Date.now(),date:new Date().toLocaleString("es-HN"),L:n("L"),W:n("W"),system:sys(),total:$("total").textContent});localStorage.setItem(KEY,JSON.stringify(p.slice(0,100)));renderProjects();alert("Proyecto guardado en este dispositivo")}
+function renderProjects(){$("saved").innerHTML=projects().map(p=>"<p>"+p.date+" · "+p.L+" × "+p.W+" m · "+p.system+" · <b>"+p.total+"</b> <button onclick='delProject("+p.id+")'>Eliminar</button></p>").join("")||"Sin proyectos guardados."}
+function delProject(id){localStorage.setItem(KEY,JSON.stringify(projects().filter(p=>p.id!==id)));renderProjects()}
+function resetAll(){location.reload()}
+document.querySelectorAll("input,select").forEach(e=>e.addEventListener("input",calc));document.querySelectorAll('input[name="sys"]').forEach(e=>e.addEventListener("change",toggle));calc();renderProjects();
+</script></body></html>
