@@ -329,7 +329,8 @@ html,body{scroll-behavior:smooth}
   <div class="wrap">
     <div class="tabs" id="tabs"></div>
 
-    <section id="dashboard">
+    <section id="constructionPVC" class="hidden"><div class="card" style="padding:0;overflow:hidden"><iframe title="MASTEC Construcción PVC" src="construccion-pvc.html" style="display:block;width:100%;height:calc(100vh - 145px);min-height:760px;border:0;background:#f4f6f8"></iframe></div></section>
+<section id="dashboard">
       <div class="v37Dash">
         <div class="v37Hero">
           <div><div class="v37Eyebrow">MASTEC INV · Panel gerencial</div><h1>Resumen del negocio</h1><p id="v37DateLabel">Hoy</p></div>
@@ -1040,7 +1041,7 @@ html,body{scroll-behavior:smooth}
 <div id="supplierReceiptV42Modal" class="modal hidden"><div><button class="close" onclick="closeModal('supplierReceiptV42Modal')">✕</button><h2>🧾 Recibo de pago a proveedor</h2><div id="supplierReceiptV42Body"></div><button class="btn blue" style="width:100%;margin-top:10px" onclick="printSupplierReceiptV42()">🖨️ IMPRIMIR RECIBO</button></div></div>
 <script>
 const ROLE_PERMS={
-  "Administrador":["Ventas","Inventario","Compras","Caja","Clientes","Taller","Usuarios","Auditoría","Respaldo","Nube"],
+  "Administrador":["Ventas","Inventario","Compras","Caja","Clientes","Taller","Construcción","Usuarios","Auditoría","Respaldo","Nube"],
   "Vendedor":["Ventas","Clientes"],
   "Caja":["Ventas","Caja","Clientes"],
   "Inventario":["Inventario","Compras","Proveedores"],
@@ -1174,13 +1175,13 @@ function logout(){log("Cierre de sesión");localStorage.removeItem(keySession);c
 function buildTabs(){
   const perms=ROLE_PERMS[current.role]||[];
   let out='<button id=tDashboard onclick="show(\'dashboard\')">🏠 Inicio</button>';
-  const map={Ventas:["🛒","Ventas"],Inventario:["📦","Inventario"],Compras:["🛍️","Compras"],Proveedores:["🏢","Proveedores"],Caja:["💰","Caja"],Clientes:["👥","Clientes"],Taller:["🔧","Taller"],Usuarios:["👤","Usuarios"],Auditoría:["📝","Auditoría"],Respaldo:["💾","Respaldo"],Nube:["☁️","Nube"]};
+  const map={Ventas:["🛒","Ventas"],Inventario:["📦","Inventario"],Compras:["🛍️","Compras"],Proveedores:["🏢","Proveedores"],Caja:["💰","Caja"],Clientes:["👥","Clientes"],Taller:["🔧","Taller"],Usuarios:["👤","Usuarios"],Auditoría:["📝","Auditoría"],Respaldo:["💾","Respaldo"],Nube:["☁️","Nube"],Construcción:["🏗️","Construcción"]};
   perms.forEach(x=>{const m=map[x];out+=`<button onclick="module('${x}')">${m[0]} ${m[1]}</button>`});
   out+='<button onclick="show(\'settings\')">⚙️ Mi cuenta</button>';
   E.tabs.innerHTML=out;
 }
 function show(id){
-  ["dashboard","users","audit","settings","moduleInfo","workshop","v9inventory","v10purchases","v10movements","v11vehicles","v12sales","v12salesHistory","v13credit","v31caja","v36reports","v45results","backupModule","v61cloudModule"].forEach(x=>document.getElementById(x).classList.add("hidden"));
+  ["dashboard","users","audit","settings","moduleInfo","workshop","v9inventory","v10purchases","v10movements","v11vehicles","v12sales","v12salesHistory","v13credit","v31caja","v36reports","v45results","backupModule","v61cloudModule","constructionPVC"].forEach(x=>document.getElementById(x).classList.add("hidden"));
   document.getElementById(id).classList.remove("hidden");
   if(id==="users"){renderUsers();previewRole()}
   if(id==="audit")renderAudit();
@@ -1205,6 +1206,7 @@ if(name==="Auditoría"){
   if(name==="Respaldo"){showBackupV55();return;}
   if(name==="Nube"){showV61Cloud();return;}
   if(name==="Taller"){show("workshop");renderOT();return;}
+  if(name==="Construcción"){show("constructionPVC");return;}
   if(name==="Inventario"){show("v9inventory");renderProductsV9();return;}
   if(name==="Compras"){show("v10purchases");renderPurchases();return;}
   if(name==="Proveedores"){show("v41suppliers");renderSuppliersV41();return;}
