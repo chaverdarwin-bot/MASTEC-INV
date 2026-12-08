@@ -39,7 +39,9 @@ const $=id=>document.getElementById(id),n=id=>Math.max(0,Number($(id).value)||0)
 function sys(){return document.querySelector('input[name="sys"]:checked').value}
 function toggle(){let s=sys();$("omega").classList.toggle("hidden",s!=="omega");$("wood").classList.toggle("hidden",s!=="wood");$("susp").classList.toggle("hidden",s!=="susp");calc()}
 function calc(){
-let L=n("L"),W=n("W"),pw=n("pw"),pl=n("pl"),t=n("tl"),w=n("w")/100;if(!L||!W||!pw||!pl||!t)return;
+let L=n("L"),W=n("W"),pw=n("pw"),pl=n("pl"),t=n("tl"),w=n("w")/100;
+let required=["L","W","pw","pl","tl","sr"],active=sys()==="omega"?["os","ol","ul"]:sys()==="wood"?["ws","wl"]:["ss","sl","ms","ml","hs"];
+if(required.concat(active).some(id=>n(id)<=0)){ $("rows").innerHTML='<tr><td colspan="4">Completa las medidas y separaciones con valores mayores que cero.</td></tr>'; $("note").textContent="Revisa los campos obligatorios antes de guardar el presupuesto."; return false;}
 let area=L*W,per=2*(L+W),run=$("dir").value==="L"?L:W,across=$("dir").value==="L"?W:L,lanes=up(across/pw),perLane=up(run/pl),panels=up(lanes*perLane*(1+w)),trim=up(per/t),screws=up(area*n("sr")*(1+w));
 let a=[["Tablilla PVC",panels,"unid",n("pp"),lanes+" hileras × "+perLane+" piezas + desperdicio"],["Moldura",trim,"piezas",n("pt"),per.toFixed(2)+" m / "+t+" m"],["Tornillos PVC",screws,"unid",n("ps"),n("sr")+" por m² + desperdicio"]];
 let add=(name,q,unit,p,detail)=>a.push([name,q,unit,p,detail]),s=sys();
@@ -50,10 +52,11 @@ let mat=0;$("rows").innerHTML=a.map(x=>{let cost=x[1]*x[3];mat+=cost;return "<tr
 let labor=area*n("labor"),base=mat+labor,profit=base*n("margin")/100;
 $("area").textContent=area.toFixed(2)+" m²";$("per").textContent=per.toFixed(2)+" m";$("panels").textContent=panels;$("mt").textContent=money(mat);$("lt").textContent=money(labor);$("ut").textContent=money(profit);$("total").textContent=money(base+profit);
 $("note").textContent="Sistema: "+({omega:"Omega + canal U",wood:"Madera",susp:"Metálica suspendida"}[s])+". Tablillas "+($("dir").value==="L"?"a lo largo":"a lo ancho")+". Se calcula sin reutilizar sobrantes; verifica cortes y cantidades en obra.";
+return true;
 }
 const KEY="mastec_construccion_pvc_projects_v1";
 function projects(){try{return JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){return []}}
-function saveProject(){calc();let p=projects();p.unshift({id:Date.now(),date:new Date().toLocaleString("es-HN"),L:n("L"),W:n("W"),system:sys(),total:$("total").textContent});localStorage.setItem(KEY,JSON.stringify(p.slice(0,100)));renderProjects();alert("Proyecto guardado en este dispositivo")}
+function saveProject(){if(!calc())return;let p=projects();p.unshift({id:Date.now(),date:new Date().toLocaleString("es-HN"),L:n("L"),W:n("W"),system:sys(),total:$("total").textContent});localStorage.setItem(KEY,JSON.stringify(p.slice(0,100)));renderProjects();alert("Proyecto guardado en este dispositivo")}
 function renderProjects(){$("saved").innerHTML=projects().map(p=>"<p>"+p.date+" · "+p.L+" × "+p.W+" m · "+p.system+" · <b>"+p.total+"</b> <button onclick='delProject("+p.id+")'>Eliminar</button></p>").join("")||"Sin proyectos guardados."}
 function delProject(id){localStorage.setItem(KEY,JSON.stringify(projects().filter(p=>p.id!==id)));renderProjects()}
 function resetAll(){location.reload()}
